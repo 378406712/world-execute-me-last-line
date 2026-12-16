@@ -1,82 +1,87 @@
-# 最后一行 · world.execute(me);
+<p align="center">
+  <a href="docs/cover.png"><img src="docs/gallery/overture.jpg" width="100%" alt="最后一行 · world.execute(me);　白龙少女伏在钢琴前，纸鹤沿着红线飞向琴键。前五拍归我。第六拍归你。"></a>
+</p>
 
-![最后一行封面](docs/cover.png)
+<p align="center">
+  <strong>最后一行</strong>　·　Mili「world.execute(me);」<br>
+  <sub>非官方同人 MV　 ·　 03:36.950　 ·　 1080p60</sub>
+</p>
 
-Mili 原曲与演唱　·　一路向北制作　·　非官方同人 MV
+<p align="center">
+  <a href="docs/story.md"><b>读故事</b></a> &nbsp;✦&nbsp; <a href="docs/分镜总览.jpg"><b>89 镜</b></a> &nbsp;✦&nbsp; <a href="docs/插画集.md"><b>插画集</b></a> &nbsp;✦&nbsp; <a href="docs/制作手记.md"><b>制作手记</b></a>
+</p>
 
-她能把城市拨回千年以前，却等不到一条回信。第六拍响起时，Astra 以为那个人回来了。
+<p align="center"><img src="docs/gallery/score.svg" width="86%" alt=""></p>
 
-[读故事](docs/story.md) · [浏览 89 镜](docs/镜头表.md) · [分镜总览](docs/分镜总览.jpg) · [素材索引](docs/素材索引.md) · [小样沿革](docs/小样版本.md)
+<h2 align="center">Astra 的六拍</h2>
 
-## 观看与交互
+<p align="center">
+  <strong>后来，Astra 很想再听你弹错一次。</strong>
+</p>
 
-全片 03:36.950，1920 × 1080，60 fps。02:16–03:02 含快速闪动、红光和碎镜。
+<p align="center">
+  你总慢半拍，她就把第五个音多留一会儿。<br>
+  雨夜过后，第六拍忽然准了。
+</p>
 
-下载仓库后用浏览器打开 [分镜手册](docs/分镜手册.html)。可以按章节筛选、搜索镜头或读故事。静帧内嵌在页面中。点击镜头可播放片段，缺少视频时可手动选择本地正片。[逐帧分镜](docs/逐帧分镜.html) 支持直接输入帧号、左右键前后查看、空格播放、半速和画外独白。两个页面默认从仓库同级的成片目录读取《最后一行_最终版_1080p60.mp4》。
+<p align="center"><sub>点击插画，翻到对应章节</sub></p>
 
-![六段修订画面](docs/六段预览.jpg)
+<p align="center">
+  <a href="docs/story.md#一迟到的那半拍"><img src="docs/gallery/ch01.jpg" width="32%" alt="第一章 · 迟到的那半拍"></a>
+  <a href="docs/story.md#二再来一次"><img src="docs/gallery/ch02.jpg" width="32%" alt="第二章 · 再来一次"></a>
+  <a href="docs/story.md#三未送达"><img src="docs/gallery/ch03.jpg" width="32%" alt="第三章 · 未送达"></a>
+</p>
 
-## 首帧与重连镜头
+<p align="center">
+  <a href="docs/story.md#四execute"><img src="docs/gallery/ch04.jpg" width="32%" alt="第四章 · EXECUTE"></a>
+  <a href="docs/story.md#五空一拍"><img src="docs/gallery/ch05.jpg" width="32%" alt="第五章 · 空一拍"></a>
+  <a href="docs/story.md#六最后一行"><img src="docs/gallery/ch06.jpg" width="32%" alt="第六章 · 最后一行"></a>
+</p>
 
-F0 仅显示一帧钢琴封面（约 16.7 毫秒），F1 切入月湖，左下角不再重复显示制作署名。钢琴封面和片尾保留原署名。同一张图嵌入 MP4 作为封面。音频和独白同步顺延一帧。
+## 从琴键到分镜
 
-02:20–02:33 的背景按每张插画的出入时间独立缓动。OFFLINE 前后由琴房叠化到俯拍，再过渡至纸鹤背后的白龙与琴。计时圈、重试文字和纸鹤保留原节拍。见 [场景代码](src/scenes.h) 和 [局部渲染脚本](scripts/fault.sh)。
+[镜头表](docs/镜头表.md) · [CSV](docs/镜头表.csv) · [独白时间轴](docs/星空版独白.txt) · [12 版小样](docs/小样版本.md)
 
-## 六段修改
+`00:27`　[星空琴台](src/reply.h#L7-L48)　白色音符绕过琴身，分成两点星光。
 
-帧号从 0 开始，表中包含末帧。原曲时间加 301 帧（约 5.017 秒）对应正片时间。音频和独白字幕保留自三图替换版。
+`02:47`　[碎镜坠落](src/vanish.h#L1-L44)　镜片各自翻转，背后露出一双弹琴的手。
 
-| 正片位置 | 帧号 | 画面与实现 |
-|---|---|---|
-| 00:27.017–00:30.017 | 1621–1800 | 星空琴台、双星与单环，见 [reply.h](src/reply.h) |
-| 00:49.017–00:53.017 | 2941–3180 | 双手合奏，交流转直流，见 [motion.h](src/motion.h) |
-| 00:56.017–00:59.933 | 3361–3595 | 上海倒回古神殿，最后 5 帧衔接原片，见 [anim.metal](src/anim.metal) |
-| 02:09.933–02:16.017 | 7796–8160 | 前 250 帧取自星丝成徽，之后接回神座指尖，见 [cage.h](src/cage.h) 和 [threads.h](src/threads.h) |
-| 02:40.017–02:50.017 | 9601–10200 | 镜片翻转、红瞳到玻璃坠落，见 [vanish.h](src/vanish.h) |
-| 02:54.683–02:57.567 | 10481–10653 | 红色从指尖沿五线谱传开，见 [cut.h](src/cut.h) |
+`03:22`　[分号化鹤](src/cut.h#L396-L438)　光标停了半拍，最后一个分号展开翅膀。
 
-## 本地复现
+<details>
+<summary><strong>打开交互分镜与逐帧播放器</strong></summary>
 
-仓库包含渲染源码、插画与字体、交互页面、镜头数据和小样源码差异。视频、音源、完整歌词、逐秒图版及缓存保留在本地。精确合成使用已经批准的小样，需要以下四个本地文件。路径从仓库根目录起算。
+下载仓库后，用浏览器打开 <a href="docs/分镜手册.html">分镜手册</a>。手册内嵌 89 张静帧，可以按章节筛选、搜索镜头或读故事。
 
-```text
-../版本档案/成片/最后一行_星屑鼓点版_三图替换_1080p60.mp4
-../版本档案/星格徽记小样/星格徽记_27秒小样_1080p60.mp4
-../版本档案/星丝成徽小样/星丝成徽_局部预览.mp4
-../版本档案/音符渐红小样/音符渐红_小样_1080p60.mp4
-```
+播放片段需要本地正片。打开 [逐帧分镜](docs/逐帧分镜.html)，选择视频后可输入帧号，用方向键逐帧查看、空格播放，也可切换半速和画外独白。两个页面默认读取 `../成片/最后一行_最终版_1080p60.mp4`，路径以仓库根目录为准。
 
-[开场渲染脚本](scripts/lake.sh) 使用同级目录下的 `../本地素材/星空开场/base.raw`（1672 × 941，RGB24）。[星屑动画](src/dust.cpp) 在 F1–F250 直接使用署名淡出后的湖面，保留水波、曲名与星屑，F251 接回原视频。
+**闪光提示**　02:16–03:02 有快速闪动、红光和碎镜。
 
-重绘重连段需要 macOS、Metal 和 Xcode 命令行工具。将自备素材放在仓库同级的本地素材目录中，文件为 audio/mili-world-execute-me.m4a、lyrics/world-execute-me.en-zh.txt（每行英文|中文，共 129 行）、video/white-dragon-pv-v15.mp4。
+</details>
 
-安装 FFmpeg、ffprobe 和 Python 3，在仓库目录执行下列命令。脚本会更新同名输出。图版使用 macOS 的 Menlo 字体。
+<details>
+<summary><strong>查看渲染流程与本地复现条件</strong></summary>
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 scripts/final.py
-python3 scripts/compare.py
-bash scripts/highlights.sh
-python3 scripts/book.py
-python3 scripts/frames_final.py
-python3 scripts/review.py
-```
+[制作手记](docs/制作手记.md) 记录了钢琴首帧、月湖开场、重连段和六组镜头的实现。[本地复现](docs/制作手记.md#本地复现) 列出素材路径、依赖和合成命令。
 
-[合成脚本](scripts/final.py) 按关键帧拆分底片，在无法直接拼接的边界段做高质量重编码，其余视频包直接复制。星格徽记的 27 秒为五段剪辑，F655–659 已进入神座镜头。合成时让时钟段回到原片结尾，并在正片 F7796 开始使用新版徽记。合成器检查逐帧时间戳、原音轨与字幕包摘要，并完整解码。对照脚本对 13,017 帧逐一比较缩小后的亮度画面。
+仓库提供[插画与素材索引](docs/素材索引.md)、字体、渲染源码和镜头数据。正片、原音轨、完整歌词与部分合成素材保留在本地，单独下载仓库无法直接生成完整 MV。
 
-运行 `bash scripts/build.sh` 编译渲染器。源码帧号比正片少 301 帧。以下命令仅渲染银线成徽，无音轨。
+</details>
 
-```bash
-.work/anim 7495 7745 1 | ffmpeg -f rawvideo -pix_fmt bgra -s 1920x1080 -r 60 -i - -vf 'scale=out_color_matrix=bt709,format=yuv420p' -c:v libx264 -crf 14 .work/mark.mp4
-```
+## 署名与致谢
 
-## 署名与素材说明
+原曲与演唱 **Mili**　·　制作 **一路向北**　·　部分插画来自 B 站 UP 主 [ZHFred](https://space.bilibili.com/3546634625484882)。
+
+<details>
+<summary>制作工具、参考作品、字体与素材许可</summary>
 
 - 歌曲、演唱与录音为 Mili 的《world.execute(me);》。本作是一路向北制作的非官方同人 MV，使用 GPT-6.3-Astra 及 AI 辅助绘图与动画。白龙少女、雨夜对话与结局是本片对歌词的演绎。
 - 对话形式与时间参考 Nyankomint 的 [world-execute-me-lyric-mv](https://github.com/Nyankomintsu/world-execute-me-lyric-mv) 和[原视频](https://www.bilibili.com/video/BV186pc65E68)。[参考时间数据](https://github.com/Nyankomintsu/world-execute-me-lyric-mv/blob/93ac63775ee58b33ff102167514f2603a48940cc/data/lyric_timing.json)随附 [MIT 许可](LICENSE-Nyankomint)。
 - 中文手写字使用 [Ma Shan Zheng](assets/fonts/mashanzheng-OFL.txt)，英文重点词使用 [Cinzel Decorative](assets/fonts/cinzeldecorative-OFL.txt)。发饰及界面图形参考 [Simple Icons 的 OpenAI 徽记](https://github.com/simple-icons/simple-icons/blob/12.0.0/icons/openai.svg)。
 - 插画包含创作者提供的原图和项目制作素材。上列参考项目及字体许可仅适用于相应文件。公开使用插画、音乐、歌词、角色、标记或影片片段前，请分别确认授权。
 
-## 素材出处与致谢
+</details>
 
-- 部分插图取自 B 站 UP 主 [ZHFred](https://space.bilibili.com/3546634625484882)，谨此致谢。
+<p align="center">
+  <a href="assets/image/moonlake-red-thread.png"><img src="docs/gallery/ending.jpg" width="100%" alt="月湖红线 · 这一次，轮到她轻轻吸一口气。execution complete."></a>
+</p>

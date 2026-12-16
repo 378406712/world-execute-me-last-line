@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 68" width="1024" height="68" fill="none">
+  <title>前五拍与空着的第六拍</title>
+  <defs>
+    <linearGradient id="staff">
+      <stop stop-color="#929ab7" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#929ab7"/>
+      <stop offset=".65" stop-color="#929ab7"/>
+      <stop offset="1" stop-color="#929ab7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="red">
+      <stop stop-color="#ed5276" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#ed5276"/>
+      <stop offset=".64" stop-color="#ed5276"/>
+      <stop offset="1" stop-color="#ed5276" stop-opacity="0"/>
+    </linearGradient>
+    <path id="line" d="M15 34 Q196 68 337 34 T642 34 T1009 34"/>
+    <path id="spark" d="M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11Z" fill="#c49862"/>
+  </defs>
+  <g stroke="url(#staff)" stroke-width=".85" opacity=".54">
+    <use href="#line" y="-12"/><use href="#line" y="-6"/><use href="#line" y="6"/><use href="#line" y="12"/>
+  </g>
+  <use href="#line" stroke="url(#red)" stroke-width="1.6"/>
+  <g>
+    <use href="#spark" x="337" y="34"/><use href="#spark" x="407" y="21.8"/><use href="#spark" x="477" y="17.1"/>
+    <use href="#spark" x="547" y="20"/><use href="#spark" x="617" y="29"/><circle cx="687" cy="42.1" r="7" stroke="#ec5779" stroke-width="1.8"/>
+  </g>
+</svg>
