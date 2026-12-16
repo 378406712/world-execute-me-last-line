@@ -1,3 +1,5 @@
+<p align="right"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <a href="docs/cover.png"><img src="docs/gallery/overture.jpg" width="100%" alt="最后一行 · world.execute(me);　白龙少女伏在钢琴前，纸鹤沿着红线飞向琴键。前五拍归我。第六拍归你。"></a>
 </p>
