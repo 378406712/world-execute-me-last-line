@@ -1,0 +1,16 @@
+.DS_Store
+.work/
+node_modules/
+本地素材/
+成片/
+*.mp4
+*.m4a
+*.mov
+*.wav
+*.mp3
+*.srt
+*.ass
+*.en-zh.txt
+*.zip
+.venv/
+__pycache__/

@@ -1,0 +1,132 @@
+{
+  "1": {
+    "name": "白龙与琴 · 纵幅",
+    "path": "assets/image/piano-portrait-wings.jpg",
+    "origin": "原始插图"
+  },
+  "3": {
+    "name": "回眸与琴键",
+    "path": "assets/image/piano-profile-brooch.png",
+    "origin": "制作素材"
+  },
+  "4": {
+    "name": "散落的乐谱",
+    "path": "assets/image/piano-flying-sheets.png",
+    "origin": "原始插图"
+  },
+  "5": {
+    "name": "钢琴侧光",
+    "path": "assets/image/piano-side-light.png",
+    "origin": "原始插图"
+  },
+  "7": {
+    "name": "水上钢琴",
+    "path": "assets/image/piano-water-reflection.png",
+    "origin": "原始插图"
+  },
+  "8": {
+    "name": "斜向俯拍",
+    "path": "assets/image/piano-diagonal-flight.jpg",
+    "origin": "原始插图"
+  },
+  "9": {
+    "name": "星空琴台",
+    "path": "assets/image/piano-starlit-stage.png",
+    "origin": "原始插图"
+  },
+  "12": {
+    "name": "指尖与圆周",
+    "path": "assets/image/fingertip-orbit.png",
+    "origin": "制作素材"
+  },
+  "13": {
+    "name": "掌中星座",
+    "path": "assets/image/open-palm-constellation.png",
+    "origin": "制作素材"
+  },
+  "16": {
+    "name": "双翼护光",
+    "path": "assets/image/wings-protect-light.png",
+    "origin": "制作素材"
+  },
+  "17": {
+    "name": "感官扫描",
+    "path": "assets/image/scan-voice-vision.png",
+    "origin": "制作素材"
+  },
+  "18": {
+    "name": "雨夜车窗",
+    "path": "assets/image/rain-train-window.png",
+    "origin": "制作素材"
+  },
+  "19": {
+    "name": "碎镜红瞳",
+    "path": "assets/image/shattered-crimson-eye.png",
+    "origin": "制作素材"
+  },
+  "20": {
+    "name": "月湖红线",
+    "path": "assets/image/moonlake-red-thread.png",
+    "origin": "制作素材"
+  },
+  "24": {
+    "name": "书房 · 开卷",
+    "path": "assets/image/library-opening-book.png",
+    "origin": "原始插图"
+  },
+  "25": {
+    "name": "长桥灯火",
+    "path": "assets/image/causeway-of-lanterns.png",
+    "origin": "原始插图"
+  },
+  "26": {
+    "name": "星光王座",
+    "path": "assets/image/throne-starlight.png",
+    "origin": "原始插图"
+  },
+  "27": {
+    "name": "血月之门",
+    "path": "assets/image/gate-blood-moon.png",
+    "origin": "原始插图"
+  },
+  "28": {
+    "name": "神座与指尖",
+    "path": "assets/image/verdict-hypercube.png",
+    "origin": "原始插图"
+  },
+  "29": {
+    "name": "书房 · 终页",
+    "path": "assets/image/library-last-line.png",
+    "origin": "原始插图"
+  },
+  "30": {
+    "name": "血红龙与钢琴",
+    "path": "assets/image/crimson-dragon-piano.png",
+    "origin": "原始插图"
+  },
+  "31": {
+    "name": "侧脸与泪光",
+    "path": "assets/image/farewell-single-tear.png",
+    "origin": "原始插图"
+  },
+  "32": {
+    "name": "时钟 · 现代城",
+    "path": "assets/image/clock-modern-skyline.png",
+    "origin": "制作素材"
+  },
+  "33": {
+    "name": "时钟 · 古神殿",
+    "path": "assets/image/clock-ancient-temple.png",
+    "origin": "制作素材"
+  },
+  "34": {
+    "name": "正面演奏底图",
+    "path": "assets/image/pianist-frontal.png",
+    "origin": "制作素材"
+  },
+  "35": {
+    "name": "指法修正层",
+    "path": "assets/image/pianist-fingering-detail.png",
+    "origin": "制作素材"
+  }
+}
