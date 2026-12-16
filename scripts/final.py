@@ -19,6 +19,10 @@ for f,n in [(base,13016),(reel,1620),(logo,250),(notes,306)]:
 def split(src,name,times):
  ff('-i',src,'-map','0:v','-c','copy','-f','segment','-segment_times',times,'-reset_timestamps','1',d/(name+'%d.mp4'))
 split(base,'b','27,30,49,53,56,60,129,136,160,170,174,178')
+# The first IDR after the moon-lake titles is at source frame 250.
+ff('-i',d/'b0.mp4','-map','0:v:0','-c','copy','-f','segment','-segment_frames','250',
+   '-reset_timestamps','1',d/'intro%d.mp4')
+sp.run(['bash','scripts/lake.sh'],check=True)
 split(d/'b8.mp4','offline','4,17')
 sp.run(['bash','scripts/fault.sh'],check=True)
 cover=d/'cover.png'
@@ -41,7 +45,7 @@ patch('ac',(r,180,420))
 patch('clock',(r,420,655),(d/'b5.mp4',235,240))
 patch('lead',(d/'b7.mp4',0,55))
 patch('red',(d/'b11.mp4',0,40),(notes,70,243),(d/'b11.mp4',213,240))
-parts=[('poster',1),('b0',1620),('keys',180),('b2',1140),('ac',240),('b4',180),('clock',240),('b6',4140),('lead',55),('logo',250),('r2',115),('offline0',240),('fault',780),('offline2',420),('r3',600),('b10',240),('red',240),('b12',2336)]
+parts=[('poster',1),('lake',250),('intro1',1370),('keys',180),('b2',1140),('ac',240),('b4',180),('clock',240),('b6',4140),('lead',55),('logo',250),('r2',115),('offline0',240),('fault',780),('offline2',420),('r3',600),('b10',240),('red',240),('b12',2336)]
 assert sum(n for _,n in parts)==13017
 with (d/'list').open('w') as h:
  for name,n in parts:

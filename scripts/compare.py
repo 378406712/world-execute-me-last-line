@@ -11,6 +11,7 @@ logo=read(next((D/'星丝成徽小样').glob('*.mp4')))
 red=read(next((D/'音符渐红小样').glob('*.mp4')))
 for n,a in [(1620,reel[:180]),(2940,reel[180:420]),(3360,reel[420:655]),(7795,logo),(8045,reel[905:1020]),(9600,reel[1020:]),(10480,red[70:243])]:
  base[n:n+len(a)]=a
+base[:250]=read('.work/final/lake.mp4')
 base[8400:9180]=read('.work/final/fault.mp4')
 base=np.concatenate((read('.work/final/poster.mp4'),base))
 err=np.abs(out.astype('int16')-base).mean((1,2))
