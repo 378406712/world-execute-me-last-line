@@ -19,6 +19,12 @@ for f,n in [(base,13016),(reel,1620),(logo,250),(notes,306)]:
 def split(src,name,times):
  ff('-i',src,'-map','0:v','-c','copy','-f','segment','-segment_times',times,'-reset_timestamps','1',d/(name+'%d.mp4'))
 split(base,'b','27,30,49,53,56,60,129,136,160,170,174,178')
+split(d/'b8.mp4','offline','4,17')
+sp.run(['bash','scripts/fault.sh'],check=True)
+cover=d/'cover.png'
+sp.run(['sips','-z','1080','1920','docs/cover.png','--out',cover],check=True)
+ff('-framerate','60','-i',cover,'-frames:v','1','-vf','scale=out_color_matrix=bt709,format=yuv420p,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709',
+   '-c:v','libx264','-crf','9','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',d/'poster.mp4')
 split(reel,'r','10.91,15.08,17')
 ff('-i',logo,'-map','0:v','-c','copy',d/'logo.mp4')
 def patch(name,*cuts):
@@ -35,8 +41,8 @@ patch('ac',(r,180,420))
 patch('clock',(r,420,655),(d/'b5.mp4',235,240))
 patch('lead',(d/'b7.mp4',0,55))
 patch('red',(d/'b11.mp4',0,40),(notes,70,243),(d/'b11.mp4',213,240))
-parts=[('b0',1620),('keys',180),('b2',1140),('ac',240),('b4',180),('clock',240),('b6',4140),('lead',55),('logo',250),('r2',115),('b8',1440),('r3',600),('b10',240),('red',240),('b12',2336)]
-assert sum(n for _,n in parts)==13016
+parts=[('poster',1),('b0',1620),('keys',180),('b2',1140),('ac',240),('b4',180),('clock',240),('b6',4140),('lead',55),('logo',250),('r2',115),('offline0',240),('fault',780),('offline2',420),('r3',600),('b10',240),('red',240),('b12',2336)]
+assert sum(n for _,n in parts)==13017
 with (d/'list').open('w') as h:
  for name,n in parts:
   v=probe(d/(name+'.mp4'))[0]
@@ -44,15 +50,29 @@ with (d/'list').open('w') as h:
   assert int(v['nb_frames'])==n
   print('file',name+'.mp4',file=h);print('duration',stamp(n),file=h)
 tmp=d/'master.mp4'
-ff('-f','concat','-safe','0','-i',d/'list','-i',base,'-map','0:v','-map','1:a','-map','1:s','-map_metadata','1','-metadata','title=最后一行 · 最终版','-c','copy','-bsf:v','setts=pts=PTS:dts=(N-2)*256:duration=256','-movflags','+faststart',tmp)
-v,a,s=probe(tmp)
-assert v['avg_frame_rate']=='60/1' and v['nb_frames']=='13016'
-pts=sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','packet=pts','-of','csv=p=0',tmp])
-assert sorted(map(int,pts.split()))==list(range(0,13016*256,256))
-def digest(p,m):return sp.check_output(['ffmpeg','-v','error','-i',p,'-map',m,'-c','copy','-f','hash','-'])
-for m in ('0:a','0:s'):
- assert digest(base,m)==digest(tmp,m)
- print(m,digest(tmp,m),flush=True)
-ff('-i',tmp,'-map','0:v','-map','0:a','-f','null','-')
+# Shift AAC (including priming) and timed text together. Keep the PNG as cover art too.
+ff('-f','concat','-safe','0','-i',d/'list','-itsoffset',stamp(1),'-i',base,'-i',cover,
+   '-map','0:v:0','-map','1:a','-map','1:s','-map','2:v:0','-map_metadata','1',
+   '-metadata','title=最后一行 · 最终版','-c','copy','-disposition:v:1','attached_pic',
+   '-bsf:v:0','setts=pts=PTS:dts=(N-2)*256:duration=256','-movie_timescale','48000','-movflags','+faststart',tmp)
+v,a,s,pic=probe(tmp)
+assert v['avg_frame_rate']=='60/1' and v['nb_frames']=='13017'
+assert pic['disposition']['attached_pic'] and pic['codec_name']=='png'
+pts=sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','packet=pts','-of','csv=p=0',tmp])
+assert sorted(map(int,pts.split()))==list(range(0,13017*256,256))
+def packets(path,stream):
+ data=sp.check_output(['ffprobe','-v','error','-select_streams',stream,'-show_packets','-show_data_hash','sha256',
+                       '-show_entries','packet=pts_time,size,data_hash','-of','json',path])
+ # The muxer inserts an empty subtitle sample during the first frame.
+ return [p for p in json.loads(data)['packets'] if stream!='s' or int(p['size'])>2]
+for stream in ('a','s'):
+ before,after=packets(base,stream),packets(tmp,stream)
+ assert len(before)==len(after)>0
+ for x,y in zip(before,after):
+  assert x['data_hash']==y['data_hash']
+  assert abs(float(y['pts_time'])-float(x['pts_time'])-1/60)<0.000002
+ print(stream,len(after),'packets verified, offset +1 frame',flush=True)
+ff('-i',tmp,'-map','0:v:0','-map','0:a','-f','null','-')
 tmp.replace(dest)
+(dest.parent/'最后一行_封面_1920x1080.png').write_bytes(cover.read_bytes())
 print('Full decode passed',dest)

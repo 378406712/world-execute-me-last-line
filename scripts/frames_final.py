@@ -11,7 +11,7 @@ p=sp.Popen(['ffmpeg','-v','error','-xerror','-i',v,'-an','-sn','-vf','scale=320:
 with (D/'全帧索引.csv').open('w',encoding='utf-8-sig') as f:
  w=csv.writer(f);w.writerow(['帧号','时码 60fps','镜号','镜名','图版','行','列'])
  k=0
- for n in range(13016):
+ for n in range(13017):
   if n==rows[k]['toFrame']:k+=1
   r=rows[k]
   sec,j=divmod(n,60);y,x=divmod(j,6)
@@ -23,6 +23,6 @@ with (D/'全帧索引.csv').open('w',encoding='utf-8-sig') as f:
   tile.paste(frame,(328*x+4,208*y+4))
   draw.text((328*x+8,208*y+187),f'F{n:05}    {tc}    SHOT {k:02}',font=F,fill='#b5e8ff' if n!=r['fromFrame'] else '#ffd798')
   w.writerow([n,tc,r['no'],r['name'],file,y+1,x+1])
-  if j==59 or n==13015:tile.save(D/file,quality=90)
+  if j==59 or n==13016:tile.save(D/file,quality=90)
 assert not p.stdout.read() and p.wait()==0
-print('13016 frames, 217 sheets')
+print('13017 frames, 217 sheets')
