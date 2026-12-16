@@ -21,11 +21,13 @@ void silver(P o,float r,float tilt){
  quad(o-x-y,o+x-y,o+x+y,o-x+y,white*.89,12);
 }
 #include "score.h"
-void art(int id,float zoom=1,float x=.5,float y=.5,float light=1){
- photo=id;bool portrait=(id==1||id==3||id==8);
+extern int secondPhoto;
+void art(int id,float zoom=1,float x=.5,float y=.5,float light=1,bool overlay=false){
+ if(overlay)secondPhoto=id;else photo=id;
+ bool portrait=(id==1||id==3||id==8);
  float w=1920*zoom,h=portrait?w*4/3:1080*zoom;
  P at{(1920-w)*x,(1080-h)*y};
- rect(at.x,at.y,w,h,white,(id==13||id==31)?19:id==21?20:id==20?21:4);
+ rect(at.x,at.y,w,h,white,overlay?41:(id==13||id==31)?19:id==21?20:id==20?21:4);
  auto pin=[&](float x,float y,float r,float a){
   float s=w/(portrait?600:768);P o=at+P{x,y}*s;
   if(o.y>-120&&o.y<1150)silver(o,r*s*.59,a+sin(t*3)*.028);
@@ -316,7 +318,26 @@ void fault(){
  }
  float decay=1-ease((a-15.2)*1.15);
  if(a<4.1){sky(red);caption();}
- else {art(a<8?4:a<11.55?8:1,1.02+.34*frac((a-4)/4),.42,a<8?.13:a<11.55?.44:.19,.55);fill(red*.12);dust(.82,red,2);}
+ else {
+  // Each camera move spans both dissolves. Never wrap the zoom mid-shot.
+  float room=1.028+.112*ease((a-4.10)/4.12);
+  float face=1.035+.108*ease((a-7.74)/4.05);
+  float craneZoom=1.118-.096*ease((a-11.39)/4.72);
+  float first=ease((a-7.74)/.48),second=ease((a-11.39)/.40);
+  auto dissolve=[&](int id,float zoom,float y,float weight){
+   if(weight<=0)return;
+   float saved=alpha;
+   alpha*=weight;
+   art(id,zoom,.42,y,1,weight<1);
+   alpha=saved;
+  };
+  if(first<1)art(4,room,.42,.13);
+  if(second<1)dissolve(8,face,.44,first);
+  dissolve(1,craneZoom,.19,second);
+  // Dim once after blending to keep the exposure stable.
+  fill(ink*.45);
+  fill(red*.12);dust(.82,red,2);
+ }
  if(a>7.73&&a<14.82){
   float v=a-7.73;
   if(v<3.65){

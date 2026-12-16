@@ -196,6 +196,7 @@ fragment float4 paint(Frag f [[stage_in]],texture2d<float> atlas [[texture(0)]],
  case 1:c.a*=atlas.sample(sm,q).r;break;
  case 2:c.a*=saturate((1-d)/max(.001f,fwidth(d)));break;
  case 3:c.a*=pow(saturate(1-d),3.f);break;
+ case 41:c.rgb*=alt.sample(sm,q).rgb;break;
  case 4:c.rgb*=art.sample(sm,q).rgb;break;
  case 5:c.a*=badge.sample(sm,q).a;break;
  case 6:c.a*=saturate(1-abs(q.y));break;
